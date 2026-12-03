@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFD3E0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="一份送给时逸璇的生日惊喜">
+<title>生日快乐 · 时逸璇</title>
+<style>
+:root {
+  --pink: #FF8FAB;
+  --pink-deep: #E64577;
+  --pink-soft: #FFD3E0;
+  --lavender: #C89BFF;
+  --cream: #FFF6F8;
+  --gold: #F5B942;
+  --text: #8B4A5E;
+  --text-light: #B07A8E;
+  --card: rgba(255, 255, 255, 0.72);
+  --shadow: 0 12px 40px rgba(230, 69, 119, 0.16);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #FFE9F1 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 20%, #F3E8FF 0%, transparent 55%),
+    linear-gradient(180deg, #FFF3F7 0%, #FFE8F0 45%, #F6E9FF 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ===== 浮动装饰 ===== */
+.deco-layer {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.float-item {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(20vh) rotate(0deg) scale(0.7); opacity: 0; }
+  12%  { opacity: 0.85; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(-115vh) rotate(360deg) scale(1.15); opacity: 0; }
+}
+
+/* ===== 开屏 ===== */
+#opening {
+  position: fixed; inset: 0;
+  z-index: 100;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 22px;
+  background:
+    radial-gradient(600px 400px at 50% 30%, #FFE4EE 0%, transparent 70%),
+    linear-gradient(160deg, #FFF0F6 0%, #F3E4FF 100%);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#opening.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.gift-box {
+  width: 130px; height: 130px;
+  cursor: pointer;
+  animation: giftBounce 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 16px 28px rgba(230, 69, 119, 0.28));
+}
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-14px) rotate(2deg); }
+}
+
+.opening-title {
+  font-size: 26px; font-weight: 700;
+  background: linear-gradient(90deg, var(--pink-deep), var(--lavender));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+.opening-hint {
+  font-size: 14px; color: var(--text-light);
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255, 143, 171, 0.35);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(1.05); opacity: 1; }
+}
+
+/* ===== 页面主体 ===== */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 18px 80px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease 0.15s, transform 0.9s ease 0.15s;
+}
+.page.show { opacity: 1; transform: none; }
+
+.section {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 26px 22px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--pink-deep);
+  background: rgba(255, 143, 171, 0.16);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* ===== 英雄区 ===== */
+.hero {
+  padding: 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+}
+.hero-img-wrap {
+  position: relative;
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
+}
+.hero-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.hero-fade {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.92));
+}
+.hero-text {
+  padding: 8px 22px 30px;
+  margin-top: -18px;
+  position: relative;
+}
+.hero-eyebrow {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+.hero-title {
+  font-size: clamp(34px, 10vw, 46px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1.25;
+  background: linear-gradient(120deg, #FF6B95 0%, #FF8FAB 40%, #B57BFF 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-name {
+  margin-top: 10px;
+  font-size: clamp(26px, 8vw, 34px);
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: var(--pink-deep);
+  text-shadow: 0 2px 18px rgba(230, 69, 119, 0.25);
+}
+.hero-date {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+}
+.hero-badges {
+  margin-top: 16px;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.badge {
+  font-size: 12px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE0EA, #F0E4FF);
+  color: var(--pink-deep);
+  border: 1px solid rgba(255, 143, 171, 0.3);
+}
+
+/* ===== 许愿蛋糕 ===== */
+.cake-stage {
+  text-align: center;
+  padding: 10px 0 6px;
+}
+.cake-svg {
+  width: min(240px, 70vw);
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 14px 24px rgba(230, 69, 119, 0.22));
+}
+.cake-svg:active { transform: scale(0.96); }
+.flame {
+  transform-origin: center bottom;
+  animation: flicker 0.7s ease-in-out infinite alternate;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+@keyframes flicker {
+  from { transform: scaleY(1) scaleX(1) rotate(-3deg); }
+  to   { transform: scaleY(1.12) scaleX(0.94) rotate(3deg); }
+}
+.cake-svg.blown .flame { opacity: 0; transform: scale(0); }
+
+.cake-tip {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+.cake-tip strong { color: var(--pink-deep); }
+
+.wish-result {
+  margin-top: 14px;
+  min-height: 26px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pink-deep);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.6s ease;
+}
+.wish-result.show { opacity: 1; transform: none; }
+
+/* ===== 祝福信 ===== */
+.letter {
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--text);
+  min-height: 150px;
+}
+.letter .cursor {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: var(--pink);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blink 0.9s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.letter-sign {
+  margin-top: 18px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+/* ===== 音乐盒 ===== */
+.music-card {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.disc-wrap {
+  position: relative;
+  width: 168px; height: 168px;
+}
+.disc {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #FFE4EE 0 28%, transparent 29%),
+    repeating-radial-gradient(circle at 50% 50%,
+      #C0507A 0 2px, #B84470 2px 5px, #C0507A 5px 7px);
+  box-shadow:
+    0 16px 36px rgba(230, 69, 119, 0.28),
+    inset 0 0 0 8px rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.disc-spin { animation: spin 8s linear infinite; animation-play-state: paused; }
+.disc-spin.playing { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.disc-label {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFD8E4, #E8C8FF);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.disc-hole {
+  position: absolute; top: 50%; left: 50%;
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #FFF0F5;
+  box-shadow: 0 0 0 3px rgba(230, 69, 119, 0.35);
+  pointer-events: none;
+}
+
+.song-info { text-align: center; }
+.song-name {
+  font-size: 19px; font-weight: 700;
+  color: var(--pink-deep);
+  letter-spacing: 1px;
+}
+.song-artist {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+}
+
+.music-btn {
+  width: 58px; height: 58px;
+  border: none; border-radius: 50%;
+  background: linear-gradient(145deg, #FF7BA0, #E64577);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(230, 69, 119, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.music-btn:active { transform: scale(0.92); }
+.music-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.music-note {
+  font-size: 12px;
+  color: var(--text-light);
+  text-align: center;
+  line-height: 1.8;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px dashed rgba(230, 69, 119, 0.28);
+}
+.music-note code {
+  background: rgba(230, 69, 119, 0.1);
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--pink-deep);
+  font-size: 11px;
+}
+
+/* ===== 照片框 ===== */
+.photo-frame {
+  width: min(240px, 72vw);
+  aspect-ratio: 1;
+  margin: 6px auto 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #FFE8F0, #F0DCFF);
+  border: 6px solid #fff;
+  box-shadow: 0 16px 36px rgba(230, 69, 119, 0.22);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.photo-frame img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.photo-frame img.visible { display: block; }
+.photo-placeholder { font-size: 13px; color: var(--text-light); line-height: 1.8; }
+.photo-placeholder .icon { font-size: 34px; display: block; margin-bottom: 2px; }
+
+/* ===== 结尾 ===== */
+.finale {
+  text-align: center;
+  padding: 32px 22px 22px;
+}
+.finale-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pink-deep);
+  letter-spacing: 2px;
+  line-height: 2;
+}
+.finale-hearts {
+  margin-top: 12px;
+  font-size: 22px;
+  letter-spacing: 8px;
+  animation: heartBeat 1.6s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  30%      { transform: scale(1.18); }
+  50%      { transform: scale(1); }
+}
+
+/* ===== 彩带屑屑 ===== */
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px; height: 14px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 200;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+}
+
+/* ===== 响应式 ===== */
+@media (min-width: 560px) {
+  .page { padding: 40px 24px 90px; }
+  .section { padding: 32px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 浮动爱心层 -->
+<div class="deco-layer" id="decoLayer" aria-hidden="true"></div>
+
+<!-- 开屏礼物 -->
+<div id="opening">
+  <svg class="gift-box" viewBox="0 0 120 120" id="giftBox" role="button" aria-label="拆开礼物">
+    <defs>
+      <linearGradient id="boxG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FF8FAB"/>
+        <stop offset="100%" stop-color="#E64577"/>
+      </linearGradient>
+      <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFB3C7"/>
+        <stop offset="100%" stop-color="#FF8FAB"/>
+      </linearGradient>
+    </defs>
+    <rect x="22" y="48" width="76" height="54" rx="10" fill="url(#boxG)"/>
+    <rect x="16" y="34" width="88" height="22" rx="9" fill="url(#lidG)"/>
+    <rect x="52" y="34" width="16" height="68" fill="#FFD9E4" opacity="0.9"/>
+    <rect x="16" y="34" width="88" height="10" rx="5" fill="#FFD9E4" opacity="0.85"/>
+    <path d="M60 34 C48 18, 30 20, 36 32 C40 40, 52 38, 60 34 Z" fill="#FFC2D4"/>
+    <path d="M60 34 C72 18, 90 20, 84 32 C80 40, 68 38, 60 34 Z" fill="#FFC2D4"/>
+    <circle cx="60" cy="34" r="7" fill="#E64577"/>
+  </svg>
+  <div class="opening-title">一份生日惊喜</div>
+  <div class="opening-hint">轻点礼物盒拆开吧</div>
+</div>
+
+<!-- 主页面 -->
+<div class="page" id="page">
+
+  <!-- 英雄区 -->
+  <section class="section hero">
+    <div class="hero-img-wrap">
+      <img src="hero.png" alt="粉色梦幻生日蛋糕插画">
+      <div class="hero-fade"></div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-eyebrow">TO MY DEAR FRIEND</div>
+      <h1 class="hero-title">生日快乐</h1>
+      <div class="hero-name">时 逸 璇</div>
+      <div class="hero-date">愿这一天被温柔与甜意包围</div>
+      <div class="hero-badges">
+        <span class="badge">永远少女心</span>
+        <span class="badge">万事胜意</span>
+        <span class="badge">被爱包围</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 许愿蛋糕 -->
+  <section class="section">
+    <span class="section-tag">MAKE A WISH</span>
+    <div class="cake-stage">
+      <svg class="cake-svg" id="cakeSvg" viewBox="0 0 240 210" role="button" aria-label="点击吹蜡烛">
+        <!-- 蜡烛火焰 -->
+        <g class="flame" id="flameGroup">
+          <ellipse cx="78" cy="28" rx="7" ry="12" fill="#FFB347"/>
+          <ellipse cx="78" cy="31" rx="3.5" ry="6.5" fill="#FFE28A"/>
+          <ellipse cx="120" cy="18" rx="8" ry="14" fill="#FFB347"/>
+          <ellipse cx="120" cy="22" rx="4" ry="7.5" fill="#FFE28A"/>
+          <ellipse cx="162" cy="28" rx="7" ry="12" fill="#FFB347"/>
+          <ellipse cx="162" cy="31" rx="3.5" ry="6.5" fill="#FFE28A"/>
+        </g>
+        <!-- 蜡烛 -->
+        <rect x="73" y="40" width="10" height="34" rx="4" fill="#FFD3E0"/>
+        <rect x="115" y="30" width="10" height="44" rx="4" fill="#F5D0FF"/>
+        <rect x="157" y="40" width="10" height="34" rx="4" fill="#FFD3E0"/>
+        <!-- 上层蛋糕 -->
+        <rect x="55" y="72" width="130" height="42" rx="14" fill="#FFB7C9"/>
+        <ellipse cx="120" cy="72" rx="65" ry="12" fill="#FFC9D8"/>
+        <!-- 中层 -->
+        <rect x="32" y="112" width="176" height="44" rx="15" fill="#FF9FB8"/>
+        <ellipse cx="120" cy="112" rx="88" ry="13" fill="#FFB8CB"/>
+        <!-- 裱花点点 -->
+        <circle cx="80" cy="95" r="3.2" fill="#fff" opacity="0.85"/>
+        <circle cx="110" cy="90" r="3.2" fill="#fff" opacity="0.85"/>
+        <circle cx="140" cy="95" r="3.2" fill="#fff" opacity="0.85"/>
+        <circle cx="165" cy="98" r="3.2" fill="#fff" opacity="0.85"/>
+        <circle cx="60" cy="136" r="3.6" fill="#fff" opacity="0.8"/>
+        <circle cx="100" cy="132" r="3.6" fill="#fff" opacity="0.8"/>
+        <circle cx="140" cy="132" r="3.6" fill="#fff" opacity="0.8"/>
+        <circle cx="180" cy="136" r="3.6" fill="#fff" opacity="0.8"/>
+        <!-- 草莓 -->
+        <path d="M120 118 C112 118 108 124 112 130 C115 134 125 134 128 130 C132 124 128 118 120 118 Z" fill="#E64577"/>
+        <path d="M116 116 L120 110 L124 116 Z" fill="#7BC47F"/>
+        <!-- 底盘 -->
+        <rect x="20" y="156" width="200" height="14" rx="7" fill="#FFE0EA"/>
+        <rect x="88" y="170" width="64" height="10" rx="5" fill="#FFD0DE"/>
+        <ellipse cx="120" cy="186" rx="78" ry="9" fill="#FFC4D6"/>
+      </svg>
+      <div class="cake-tip" id="cakeTip">轻点蛋糕，<strong>吹灭蜡烛</strong>许个愿</div>
+      <div class="wish-result" id="wishResult">愿望已收到，一定会实现的～</div>
+    </div>
+  </section>
+
+  <!-- 祝福信 -->
+  <section class="section">
+    <span class="section-tag">A LITTLE LETTER</span>
+    <div class="letter" id="letter" data-text="亲爱的时逸璇：
+
+生日快乐呀！又长大一岁啦，希望你永远被爱意环绕，眼里有光、心里有糖。愿你走的每一步都是好风景，遇见的每个人都温柔善良。今天你最大，要开开心心地被宠着～"></div>
+    <div class="letter-sign">—— 永远站你这边的朋友</div>
+  </section>
+
+  <!-- 音乐盒 -->
+  <section class="section">
+    <span class="section-tag">TODAY'S SONG</span>
+    <div class="music-card">
+      <div class="disc-wrap">
+        <div class="disc disc-spin" id="disc">
+          <div class="disc-label">🎵</div>
+        </div>
+        <div class="disc-hole"></div>
+      </div>
+      <div class="song-info">
+        <div class="song-name">异想天开</div>
+        <div class="song-artist">肖 战</div>
+      </div>
+      <button class="music-btn" id="musicBtn" type="button" aria-label="播放或暂停音乐">▶</button>
+      <div class="music-note" id="musicNote">
+        把这首歌的音频命名为 <code>bgm.mp3</code> 放在本页同目录，<br>
+        再点播放按钮，就能为她响起《异想天开》了
+      </div>
+    </div>
+    <audio id="bgm" loop preload="metadata">
+      <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <!-- 照片位 -->
+  <section class="section">
+    <span class="section-tag">FOR YOU</span>
+    <div class="photo-frame">
+      <img id="friendPhoto" src="photo.jpg" alt="时逸璇的照片">
+      <div class="photo-placeholder" id="photoPlaceholder">
+        <span class="icon">🎀</span>
+        把 <strong>photo.jpg</strong> 放进同目录<br>
+        这里就是她的照片啦
+      </div>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <section class="section finale">
+    <div class="finale-text">
+      愿所有美好如期而至<br>
+      时逸璇，生日快乐！
+    </div>
+    <div class="finale-hearts">💗 💗 💗</div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  const opening = document.getElementById('opening');
+  const giftBox = document.getElementById('giftBox');
+  const page = document.getElementById('page');
+  const decoLayer = document.getElementById('decoLayer');
+  const cakeSvg = document.getElementById('cakeSvg');
+  const cakeTip = document.getElementById('cakeTip');
+  const wishResult = document.getElementById('wishResult');
+  const letter = document.getElementById('letter');
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicBtn');
+  const disc = document.getElementById('disc');
+  const friendPhoto = document.getElementById('friendPhoto');
+  const photoPlaceholder = document.getElementById('photoPlaceholder');
+
+  /* ---------- 浮动装饰 ---------- */
+  const symbols = ['💗', '🤍', '✨', '🎀', '🌸', '⭐', '💜'];
+  function spawnFloaters() {
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (12 + Math.random() * 16) + 'px';
+      el.style.animationDuration = (11 + Math.random() * 14) + 's';
+      el.style.animationDelay = (Math.random() * 12) + 's';
+      decoLayer.appendChild(el);
+    }
+  }
+  spawnFloaters();
+
+  /* ---------- 拆礼物 ---------- */
+  function openGift() {
+    opening.classList.add('hide');
+    page.classList.add('show');
+    setTimeout(() => { opening.style.display = 'none'; }, 850);
+    burstConfetti(28);
+  }
+  giftBox.addEventListener('click', openGift);
+  opening.addEventListener('click', (e) => {
+    if (e.target === opening) openGift();
+  });
+
+  /* ---------- 彩带 ---------- */
+  const confettiColors = ['#FF8FAB', '#C89BFF', '#FFD3E0', '#F5B942', '#FF6B95', '#B57BFF'];
+  function burstConfetti(count) {
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = confettiColors[i % confettiColors.length];
+      piece.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+      piece.style.animationDelay = (Math.random() * 0.4) + 's';
+      piece.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 5200);
+    }
+  }
+
+  /* ---------- 吹蜡烛 ---------- */
+  let candlesBlown = false;
+  cakeSvg.addEventListener('click', () => {
+    if (candlesBlown) {
+      cakeSvg.classList.remove('blown');
+      cakeTip.innerHTML = '轻点蛋糕，<strong>吹灭蜡烛</strong>许个愿';
+      wishResult.classList.remove('show');
+      candlesBlown = false;
+      return;
+    }
+    cakeSvg.classList.add('blown');
+    candlesBlown = true;
+    cakeTip.innerHTML = '蜡烛吹灭啦，闭上眼睛默念你的愿望吧';
+    wishResult.textContent = '愿望已收到，一定会实现的～';
+    wishResult.classList.add('show');
+    burstConfetti(36);
+  });
+
+  /* ---------- 打字机祝福 ---------- */
+  const text = letter.getAttribute('data-text') || '';
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  letter.appendChild(cursor);
+  let typed = false;
+
+  function typeLetter() {
+    if (typed) return;
+    typed = true;
+    let i = 0;
+    const speed = 42;
+    (function tick() {
+      if (i <= text.length) {
+        letter.textContent = text.slice(0, i);
+        letter.appendChild(cursor);
+        i++;
+        setTimeout(tick, speed);
+      }
+    })();
+  }
+
+  /* ---------- 音乐 ---------- */
+  let musicReady = true;
+  bgm.addEventListener('error', () => {
+    musicReady = false;
+    musicBtn.disabled = true;
+    musicBtn.textContent = '♪';
+    document.getElementById('musicNote').innerHTML =
+      '还没检测到 <code>bgm.mp3</code>。<br>把《异想天开》的音频命名为 <code>bgm.mp3</code> 放进来吧';
+  });
+
+  musicBtn.addEventListener('click', () => {
+    if (!musicReady) return;
+    if (bgm.paused) {
+      bgm.play().then(() => {
+        musicBtn.textContent = '❚❚';
+        disc.classList.add('playing');
+      }).catch(() => {
+        musicBtn.textContent = '▶';
+        disc.classList.remove('playing');
+      });
+    } else {
+      bgm.pause();
+      musicBtn.textContent = '▶';
+      disc.classList.remove('playing');
+    }
+  });
+
+  /* ---------- 照片 ---------- */
+  friendPhoto.addEventListener('load', () => {
+    friendPhoto.classList.add('visible');
+    photoPlaceholder.style.display = 'none';
+  });
+  friendPhoto.addEventListener('error', () => {
+    friendPhoto.style.display = 'none';
+    photoPlaceholder.style.display = 'block';
+  });
+
+  /* ---------- 滚动触发打字 ---------- */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          typeLetter();
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(letter);
+  } else {
+    typeLetter();
+  }
+})();
+</script>
+</body>
+</html>
