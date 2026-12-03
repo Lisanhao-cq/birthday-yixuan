@@ -564,8 +564,8 @@ body {
       </div>
       <button class="music-btn" id="musicBtn" type="button" aria-label="播放或暂停音乐">▶</button>
       <div class="music-note" id="musicNote">
-        点击播放按钮，为她响起《异想天开》<br>
-        愿她的每一天都像这首歌一样轻盈明亮
+        开礼盒时会自动响起《异想天开》的高潮～<br>
+        也可以点按钮暂停 / 继续
       </div>
     </div>
     <audio id="bgm" loop preload="metadata">
@@ -635,6 +635,12 @@ body {
     page.classList.add('show');
     setTimeout(() => { opening.style.display = 'none'; }, 850);
     burstConfetti(28);
+    if (musicReady) {
+      bgm.play().then(() => {
+        musicBtn.textContent = '❚❚';
+        disc.classList.add('playing');
+      }).catch(() => {});
+    }
   }
   giftBox.addEventListener('click', openGift);
   opening.addEventListener('click', (e) => {
